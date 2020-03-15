@@ -1,4 +1,5 @@
 # Techniki programowania
+
 ## Spis treści
 
 1. [Startujemy!][start]
