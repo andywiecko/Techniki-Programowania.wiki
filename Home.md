@@ -11,8 +11,10 @@ Language of the course is polish and all relevant teaching materials are publish
 2. [Więcej nowości?][string]
 3. [Tablice i kontenery][tablice]
 4. [Nareszcie klasy!][klasy]
+5. [Kwestia stylu][styl]
 
 [start]:https://github.com/andywiecko/Techniki-Programowania/wiki/1.-Startujemy!
 [string]:https://github.com/andywiecko/Techniki-Programowania/wiki/2.-Wi%C4%99cej-nowo%C5%9Bci%3F
 [tablice]:https://github.com/andywiecko/Techniki-Programowania/wiki/3.-Tablice-i-kontenery
 [klasy]:https://github.com/andywiecko/Techniki-Programowania/wiki/4.-Nareszcie-klasy!
+[styl]:https://github.com/andywiecko/Techniki-Programowania/wiki/5.-Kwestia-stylu
