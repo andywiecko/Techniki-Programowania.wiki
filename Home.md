@@ -1,5 +1,10 @@
 # Techniki programowania
 
+Notes, codes, exercises for **Programming techniques** @ Wrocław University of Science and Technology.
+The main goal of the course is an introduction to `C++` programming.
+Classes are conducted after **Procedural programming in C** course, then student has some general knowledge about programming.
+Language of the course is polish and all relevant teaching materials are published in polish.
+
 ## Spis treści
 
 1. [Startujemy!][start]
