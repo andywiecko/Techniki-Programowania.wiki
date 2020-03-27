@@ -6,6 +6,9 @@
 - [Laboratorium 2](https://github.com/andywiecko/Techniki-Programowania/tree/master/Laboratoria/Laboratorium2)
 - [Laboratorium 3](https://github.com/andywiecko/Techniki-Programowania/tree/master/Laboratoria/Laboratorium3)
 - [Laboratorium 4](https://github.com/andywiecko/Techniki-Programowania/tree/master/Laboratoria/Laboratorium4)
+- [Laboratorium 5](https://github.com/andywiecko/Techniki-Programowania/tree/master/Laboratoria/Laboratorium5)
+- [Laboratorium 6](https://github.com/andywiecko/Techniki-Programowania/tree/master/Laboratoria/Laboratorium6)
+
 
 ## Przydatna literatura
 
