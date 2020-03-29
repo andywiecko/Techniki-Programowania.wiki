@@ -8,6 +8,8 @@
 - [Laboratorium 4](https://github.com/andywiecko/Techniki-Programowania/tree/master/Laboratoria/Laboratorium4)
 - [Laboratorium 5](https://github.com/andywiecko/Techniki-Programowania/tree/master/Laboratoria/Laboratorium5)
 - [Laboratorium 6](https://github.com/andywiecko/Techniki-Programowania/tree/master/Laboratoria/Laboratorium6)
+- [Laboratorium 7](https://github.com/andywiecko/Techniki-Programowania/tree/master/Laboratoria/Laboratorium7)
+- [Laboratorium 8](https://github.com/andywiecko/Techniki-Programowania/tree/master/Laboratoria/Laboratorium8)
 
 
 ## Przydatna literatura
