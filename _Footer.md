@@ -11,7 +11,6 @@
 - [Laboratorium 7](https://github.com/andywiecko/Techniki-Programowania/tree/master/Laboratoria/Laboratorium7)
 - [Laboratorium 8](https://github.com/andywiecko/Techniki-Programowania/tree/master/Laboratoria/Laboratorium8)
 
-
 ## Przydatna literatura
 
 - Jerzy Grębosz, **Opus magnum `C++11`, Programowanie w języku C++**
