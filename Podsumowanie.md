@@ -198,10 +198,10 @@ Przyjrzyjmy się funkcji `double Minimax::Minimizing(int depth)`
 
 Minimalizacja (czyli uruchomienie funkcji `Minimizing`) odbywa się w turze przeciwników.
 Przedstawiona funkcja jest przygotowana do rozszerzenia gry do większej liczby graczy, dlatego w tej funkcji iterujemy po dostępnych pozostałych graczach.
-W przypadku gdy odbywa się ruch ostatniego gracza 
+W przypadku gdy odbywa się ruch ostatniego gracza
 
 ```c++
-if (player == lastPlayer) 
+if (player == lastPlayer)
     score = Layer(depth + 1, true);
 ```
 
@@ -213,7 +213,7 @@ Każdy program można ulepszać w "nieskończoność".
 W ramach treningu możesz spróbować rozbudować omawiany program o kilka dodatkowych elementów:
 
 - wyekstrahować z klasy `GameMap` interfejs;
-- ulepszyć przechowywanie rozwiązań, dodać możliwośc generowania rozwiązań w locie;
+- ulepszyć przechowywanie rozwiązań, dodać możliwość generowania rozwiązań w locie;
 - dodać interfejs `Game`, za pomocą którego będzie można definiować różne "logiki" gry;
 - różne ulepszenia (wczytywanie imion graczy, profile graczy, z wykorzystaniem JSON? w tym celu polecam [nlohmann-json](https://github.com/nlohmann/json).
 
