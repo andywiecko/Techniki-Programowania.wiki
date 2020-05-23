@@ -5,6 +5,7 @@
   - [Sprawdzanie wygranej](#sprawdzanie-wygranej)
   - [Iteracja po polach](#iteracja-po-polach)
   - [Minimax](#minimax)
+  - [Co można zrobić więcej](#co-mo%c5%bcna-zrobi%c4%87-wi%c4%99cej)
 
 W repozytorium [**TicTacToeDemo**](https://github.com/andywiecko/TicTacToeDemo) można znaleźć przykładowe rozwiązanie problemu z [listy 3](https://andywiecko.github.io/teaching/ProgrammingTechniques/tp_l03.pdf).
 W rozwiązaniu zaprezentowano program realizujący grę w kółko i krzyżyk z wykorzystaniem materiału zaprezentowanego w tym kursie.
@@ -68,7 +69,33 @@ Tym sposobem mamy oddzieloną logikę i mechanikę gry od implementacji poszczeg
 
 ## Sprawdzanie wygranej
 
-TODO
+W programie bezpośrednio oddzielono postać rozwiązań (ustawienie znaczków reprezentujących wygraną) od sprawdzania czy takie rozwiązanie wystąpiło na planszy.
+
+Klasa `GameMap` posiada statyczny element `static const std::vector<Pairs> victoryConditions;`, gdzie `Pairs` zostało zdefiniowane za pomocą następujących `using`ów
+
+```c++
+using Pair = std::array<int, 2>;
+using Pairs = std::vector<Pair>;
+```
+
+Wektor `vicotryConditions` przechowuje współrzędne pól reprezentujących wygraną, przykład:
+
+```nolang
+X | _ | _
+_ | X | _
+_ | _ | X
+```
+
+Takie ustawienie jest reprezentowane przez
+
+```c++
+{{0, 0}, {1, 1}, {2, 2}}
+```
+
+Przy implementacji większych plansz (większych niż 3x3, np 1000x1000),
+rozwiązania lepiej zakodować z wykorzystaniem [maski bitowej](https://en.wikipedia.org/wiki/Mask_(computing)) w celu oszczędzania pamięci.
+W obecnym rozwiązaniu, każde rozwiązanie wymaga `2*wymiar planszy` liczb typu `int`. Z wykorzystaniem maski bitowej wymaganych liczb będzie dużo mniej.
+Jednak na prezentowany w tym zadaniu przykład takie rozwiązanie jest bardzo czytelne dla dewelopera kodu.
 
 ## Iteracja po polach
 
@@ -77,3 +104,13 @@ TODO
 ## Minimax
 
 TODO
+
+## Co można zrobić więcej
+
+[![Forbidden C++](https://www.youtube.com/watch?v=j0_u26Vpb4w/0.jpg)](https://www.youtube.com/watch?v=j0_u26Vpb4w) 
+
+<iframe width="560" height="315"
+src="https://www.youtube.com/watch?v=j0_u26Vpb4w" 
+frameborder="0" 
+allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" 
+allowfullscreen></iframe>
