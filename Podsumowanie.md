@@ -99,18 +99,126 @@ Jednak na prezentowany w tym zadaniu przykład takie rozwiązanie jest bardzo cz
 
 ## Iteracja po polach
 
-TODO
+Na uwagę zasługują dwa zdefiniowane iteratory dla klasy `GameMap`
+
+```c++
+Field *begin();
+Field *end();
+```
+
+Zadaniem klasy `GameMap` jest przechowywania informacji o polach planszy.
+W tym celu wykorzystano `std::array`
+
+```c++
+Fields fields;
+```
+
+gdzie `Fields` to dwu wymiarowa tablica
+
+```c++
+using Fields = std::array<std::array<Field, 3>, 3>;
+```
+
+Na zajęciach poznaliśmy sposób iterowania po takiej strukturze (dwuwymiarowej tablicy) z wykorzystaniem pętli `range-for`
+
+```c++
+for(auto &row : fields)
+{
+    for(auto &field : row)
+        std::cout << field << " ";
+    std::cout << std::endl;
+}
+```
+
+Za pomocą iteratorów `begin()` oraz `end()` zdefiniowanych w klasie `GameMap`, iterowanie po polach planszy jest łatwiejsze.
+Przyjrzyjmy się najpierw definicji tych iteratorów
+
+```c++
+Field *GameMap::begin()
+{
+    return fields.front().begin();
+}
+
+Field *GameMap::end()
+{
+    return fields.back().end();
+}
+```
+
+Odpowiednio `front/back` zwraca referencje na pierwszy ostatni element (w tym wypadku na pierwszy/ostatni rząd tablicy dwuwymiarowej), `begin/end` zwraca iterator wskazujący odpowiedno na początek/koniec.
+
+Z tak zdefiniowanymi iteratorami w klasie `GameMap` iteracja po wszystkich polach wygląda w następujący sposób
+
+```c++
+GameMap map;
+for (auto &field : map)
+    std::cout << field << " ";
+```
+
+Wykorzystaliśmy tutaj tylko jedną pętlę `for`!
+Takie rozwiązanie jest szczególnie wygodne jeśli rozważylibyśmy rozszerzenia do gry np. do planszy trójwymiarowych!
+Pozostałe algorytmy które będą korzystać z takich pętli nie będą musiały być zmieniane dla zmiany wymiarowości planszy!
 
 ## Minimax
 
-TODO
+Omawiany program oferuje grę z przeciwnikiem z prostym AI.
+Zaimplementowano w tym celu algorytm [**Minimax**](https://en.wikipedia.org/wiki/Minimax).
+Bardzo interesujący tutorial jak napisać taki algorytm można znaleźć [tutaj](https://www.youtube.com/watch?v=trKjYdBASyQ).
+Co prawda w źródle prezentowana jest implementacja w języku `javascript`, ale to nie powinno być utrudnieniem dla czytelnika.
+
+Drobny komentarz odnośnie zaimplementowanego algorytmu `Minimax`.
+Przyjrzyjmy się funkcji `double Minimax::Minimizing(int depth)`
+
+```c++
+    double Minimax::Minimizing(int depth)
+    {
+        double bestScore = Constants::infty;
+        Field lastPlayer = players.GetLastOther();
+        for (auto &player : players.GetOthers())
+        {
+            for (auto &field : map)
+            {
+                if (field == Field::_)
+                {
+                    field = player;
+                    double score;
+                    if (player == lastPlayer)
+                        score = Layer(depth + 1, true);
+                    else
+                        score = Layer(depth + 1, false);
+
+                    field = Field::_;
+                    bestScore = std::min(score, bestScore);
+                }
+            }
+        }
+        return bestScore;
+    }
+```
+
+Minimalizacja (czyli uruchomienie funkcji `Minimizing`) odbywa się w turze przeciwników.
+Przedstawiona funkcja jest przygotowana do rozszerzenia gry do większej liczby graczy, dlatego w tej funkcji iterujemy po dostępnych pozostałych graczach.
+W przypadku gdy odbywa się ruch ostatniego gracza 
+
+```c++
+if (player == lastPlayer) 
+    score = Layer(depth + 1, true);
+```
+
+następuje ruch gracza dla które został uruchomiony algorytm `Minimax`, czyli będzie uruchomiona funkcja maksymalizująca wynik.
 
 ## Co można zrobić więcej
 
-[![Forbidden C++](https://www.youtube.com/watch?v=j0_u26Vpb4w/0.jpg)](https://www.youtube.com/watch?v=j0_u26Vpb4w) 
+Każdy program można ulepszać w "nieskończoność".
+W ramach treningu możesz spróbować rozbudować omawiany program o kilka dodatkowych elementów:
 
-<iframe width="560" height="315"
-src="https://www.youtube.com/watch?v=j0_u26Vpb4w" 
-frameborder="0" 
-allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" 
-allowfullscreen></iframe>
+- wyekstrahować z klasy `GameMap` interfejs;
+- ulepszyć przechowywanie rozwiązań, dodać możliwośc generowania rozwiązań w locie;
+- dodać interfejs `Game`, za pomocą którego będzie można definiować różne "logiki" gry;
+- różne ulepszenia (wczytywanie imion graczy, profile graczy, z wykorzystaniem JSON? w tym celu polecam [nlohmann-json](https://github.com/nlohmann/json).
+
+Na koniec chciałem tutaj zostawić interesujący film dotyczący dobrych i złych nawyków w `C++`.
+
+[![Forbidden C++](https://yt-embed.herokuapp.com/embed?v=j0_u26Vpb4w)](https://www.youtube.com/watch?v=j0_u26Vpb4w "Forbidden C++")
+
+**Dziękuję za udział w kursie!**
